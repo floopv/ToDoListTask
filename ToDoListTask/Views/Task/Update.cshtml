@@ -1,4 +1,5 @@
 ﻿@model ToDoListTask.Models.Task
+
 @* @{
     ViewData["Title"] = "Update Task";
 } *@
@@ -6,7 +7,7 @@
 <div class="container mt-5">
     <h2 class="mb-4 text-center">Update Task</h2>
 
-    <form method ="post" enctype="multipart/form-data">
+    <form method="post" enctype="multipart/form-data" id="updateForm">
         @* <input type="hidden" asp-for="Id" /> *@
 
         <!-- Title -->
@@ -53,7 +54,7 @@
 
         <!-- Submit -->
         <div class="text-center mt-4">
-            <button type="submit" class="btn btn-success px-5">Update</button>
+            <button type="button" id="saveBtn" class="btn btn-success px-5">Update</button>
         </div>
     </form>
 </div>
@@ -63,6 +64,24 @@
 }
 
 <script>
+     document.getElementById("saveBtn").addEventListener("click", function (e) {
+            Swal.fire({
+                title: "Do you want to save the changes?",
+                icon: "question",
+                showDenyButton: true,
+                showCancelButton: true,
+                confirmButtonText: "Save",
+                denyButtonText: `Don't save`
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById("updateForm").submit();
+                } else if (result.isDenied) {
+                    Swal.fire("Changes are not saved", "", "info");
+                }
+            }
+            );
+        }
+        );
     document.getElementById("NewFile").addEventListener("change", function () {
         var fileInput = this;
         var fileNameDisplay = document.getElementById("selectedFileName");

@@ -83,6 +83,7 @@ namespace ToDoListTask.Controllers
             }
             _context.Tasks.Update(task);
             _context.SaveChanges();
+            TempData["Success"] = "Task updated successfully ✅";
             return RedirectToAction(nameof(Index), "Home");
         }
 
