@@ -1,0 +1,112 @@
+﻿@model IEnumerable<ToDoListTask.Models.Task>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Hello @ViewBag.UserName Your Tasks List :</h3>
+        <a href="/Task/Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Create Task
+        </a>
+
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Tasks</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-bordered table-hover text-center align-middle">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Title</th>
+            <th scope="col">Description</th>
+            <th scope="col">DeadLine</th>
+            <th scope="col">File</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var task in Model)
+        {
+            <tr>
+                <th scope="row">@task.Id</th>
+                <td>@task.Title</td>
+                <td>@task.Description</td>
+                <td class="@(task.DeadLine <= DateTime.Now.AddDays(1) ? "text-danger" : "")">@task.DeadLine.ToString("g")</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(task.FileName))
+                    {
+                        <a href="/Home/DownloadFile?fileName=@task.FileName" class="btn btn-link">
+                            <i class="bi bi-cloud-download"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <span>No File</span>
+                    }
+                </td>
+                <td>
+                    <a href="/Task/Update/@task.Id" class="btn btn-primary btn-sm">Edit</a>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="confirmDelete(@task.Id)">Delete</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+
+@section Scripts {
+    @* <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> *@
+
+    <script>
+                        function confirmDelete(id) {
+            Swal.fire({
+                title: "Are you sure?",
+                text: "This task will be permanently deleted!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Yes, delete it!",
+                cancelButtonText: "Cancel"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = `/Task/Delete/${id}`;
+                }
+            });
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+            @* ✅ SweetAlert لو فيه Alert *@
+            @if (TempData["AlertMessage"] != null)
+            {
+                    <text>
+                        Swal.fire({
+                            title: "@TempData["AlertTitle"]",
+                            text: "@TempData["AlertMessage"]",
+                            icon: "@TempData["AlertIcon"]",
+                            confirmButtonText: "Got it",
+                            confirmButtonColor: "#3085d6",
+                            backdrop: true
+                        });
+                    </text>
+            }
+
+
+            @* ✅ Toastr لو فيه Success *@
+            @if (TempData["Success"] != null)
+            {
+                    <text>
+                        toastr.options = {
+                            "closeButton": true,
+                            "progressBar": true,
+                            "positionClass": "toast-top-right",
+                            "timeOut": "3000"
+                        };
+                        toastr.success("@TempData["Success"]");
+                    </text>
+            }
+        });
+    </script>
+}
+

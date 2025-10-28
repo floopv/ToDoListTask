@@ -1,0 +1,54 @@
+﻿@model ToDoListTask.Models.Task
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Create New Task</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label for="Title" class="form-label">Title</label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter task title..." name="Title" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Description" class="form-label">Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter task details..." name="Description"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="DeadLine" class="form-label">Deadline</label>
+                            <input type="datetime-local" class="form-control" name="DeadLine" />
+                            <span asp-validation-for="DeadLine" class="text-danger"></span>
+                        </div>
+                        @* <div class="mb-3">
+                            <label for="DeadLine" class="form-label">Deadline</label>
+                            <input type="time" class="form-control" name="DeadLine" />
+                            <span asp-validation-for="DeadLine" class="text-danger"></span>
+                        </div> *@
+
+                        <div class="mb-3">
+                            <label for="FileName" class="form-label">Upload File</label>
+                            <input type="file" name="file" class="form-control" />
+                        </div>
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-plus-circle me-1"></i> Create
+                        </button>
+                        <a href="/Home/index" class="btn btn-secondary ms-2">Back to List</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<partial name="_ValidationScriptsPartial" />

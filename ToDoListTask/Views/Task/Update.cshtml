@@ -1,0 +1,77 @@
+﻿@model ToDoListTask.Models.Task
+@* @{
+    ViewData["Title"] = "Update Task";
+} *@
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Update Task</h2>
+
+    <form method ="post" enctype="multipart/form-data">
+        @* <input type="hidden" asp-for="Id" /> *@
+
+        <!-- Title -->
+        <div class="form-group mb-3">
+            <label for="Title" class="form-label">Title</label>
+            <input asp-for="Title" class="form-control" placeholder="Enter task title" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group mb-3">
+            <label for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter description"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <!-- DeadLine (Date + Time) -->
+        <div class="form-group mb-3">
+            <label for="DeadLine" class="form-label">DeadLine</label>
+            <input asp-for="DeadLine" type="datetime-local" class="form-control" />
+            <span asp-validation-for="DeadLine" class="text-danger"></span>
+        </div>
+
+        <!-- File Upload -->
+        <div class="form-group mb-3">
+            <label class="form-label">Edit File</label>
+            <input type="file" name="NewFile" id="NewFile" class="form-control"/>
+            <div id="selectedFileName" class="text-success mt-2"></div>
+        </div>
+
+        <!-- Existing File -->
+        @if (!string.IsNullOrEmpty(Model.FileName))
+        {
+            <div class="mt-3">
+                <label class="form-label">Current File:</label>
+                <div class="border rounded p-3 bg-light">
+                    <p class="mb-1"><strong>@Model.FileName</strong></p>
+                    <a href="~/Files/@Model.FileName" target="_blank" class="btn btn-sm btn-outline-primary">
+                        View / Download
+                    </a>
+                </div>
+            </div>
+        }
+
+        <!-- Submit -->
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-success px-5">Update</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<script>
+    document.getElementById("NewFile").addEventListener("change", function () {
+        var fileInput = this;
+        var fileNameDisplay = document.getElementById("selectedFileName");
+
+        if (fileInput.files.length > 0) {
+            var name = fileInput.files[0].name;
+            fileNameDisplay.innerHTML = "🟢 Selected file: <strong>" + name + "</strong>";
+        } else {
+            fileNameDisplay.innerHTML = "";
+        }
+    });
+</script>
